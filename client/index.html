@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>🍽️ Registro de comidas y productos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;margin:0;padding:16px;background:#f7f7fb}
+    h1,h2{text-align:center}
+    .card{background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);padding:16px;margin:16px auto;max-width:820px}
+    label{display:block;margin-top:8px;font-weight:600}
+    input,select,button{width:100%;padding:10px;margin-top:4px;border-radius:10px;border:1px solid #ccc;font-size:1rem}
+    button{background:#2a8df0;color:#fff;border:none;cursor:pointer;margin-top:12px}
+    button:hover{background:#186bc0}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    .pill{display:inline-block;background:#eef;padding:4px 8px;border-radius:12px;margin:2px}
+    img{max-width:120px;border-radius:8px;border:1px solid #ddd}
+    @media(max-width:760px){.row,.row3{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<h1>Registro de Comidas 🍛</h1>
+
+<!-- Registro de usuario (nombre, email, edad, sexo, peso_kg, altura_cm) -->
+<div class="card">
+  <h2>👤 Registrar usuario</h2>
+
+  <div class="row">
+    <div>
+      <label>Nombre</label>
+      <input id="nombre" placeholder="Ej: Mario Rodríguez">
+    </div>
+    <div>
+      <label>Email</label>
+      <input id="email" placeholder="Ej: mario@example.com">
+    </div>
+  </div>
+
+  <div class="row3">
+    <div>
+      <label>Edad</label>
+      <input id="edad" type="number" min="0" step="1" placeholder="25">
+    </div>
+    <div>
+      <label>Sexo</label>
+      <select id="sexo">
+        <option value="">—</option>
+        <option value="M">M</option>
+        <option value="F">F</option>
+        <option value="Otro">Otro</option>
+      </select>
+    </div>
+    <div>
+      <label>Peso (kg)</label>
+      <input id="peso_kg" type="number" step="0.1" placeholder="70.0">
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Altura (cm)</label>
+      <input id="altura_cm" type="number" step="0.1" placeholder="175.0">
+    </div>
+    <div style="display:flex;align-items:flex-end">
+      <button id="btnRegistrar">Registrar Usuario</button>
+    </div>
+  </div>
+
+  <p id="userInfo"></p>
+</div>
+
+<!-- Totales del día -->
+<div class="card">
+  <h2>Totales del día</h2>
+  <div id="totales">Cargando…</div>
+</div>
+
+<!-- Comida manual -->
+<div class="card">
+  <h2>Agregar comida manual</h2>
+  <div class="row">
+    <div>
+      <label>Tipo</label>
+      <select id="tipoManual">
+        <option>desayuno</option><option>almuerzo</option><option>cena</option><option>otros</option>
+      </select>
+    </div>
+    <div>
+      <label>Nombre</label>
+      <input id="alimento" placeholder="Arroz con pechuga">
+    </div>
+  </div>
+
+  <div class="row3">
+    <div><label>Gramos</label><input id="gramos" type="number" step="1"></div>
+    <div><label>Carbs/100g</label><input id="carbs" type="number" step="0.1"></div>
+    <div><label>Prote/100g</label><input id="prote" type="number" step="0.1"></div>
+  </div>
+  <div class="row3">
+    <div><label>Grasa/100g</label><input id="grasa" type="number" step="0.1"></div>
+    <div><label>(Opc) Kcal/100g</label><input id="kcal100" type="number" step="1"></div>
+    <div><label>(Opc) Fibra/100g</label><input id="fibra" type="number" step="0.1"></div>
+  </div>
+
+  <button id="btnGuardarComida">Guardar comida</button>
+</div>
+
+<!-- Producto por EAN -->
+<div class="card">
+  <h2>Escanear / ingresar producto</h2>
+  <div class="row">
+    <div>
+      <label>Tipo</label>
+      <select id="tipoProd">
+        <option>desayuno</option><option>almuerzo</option><option>cena</option><option>otros</option>
+      </select>
+    </div>
+    <div>
+      <label>EAN (código de barras)</label>
+      <input id="ean" placeholder="Ej: 7501031311309">
+    </div>
+  </div>
+  <div class="row">
+    <div><label>Gramos consumidos</label><input id="p_gramos" type="number" step="1"></div>
+    <div><label>(Opc) Porciones</label><input id="p_porciones" type="number" step="0.01"></div>
+  </div>
+  <div class="row">
+    <div><label>(Opc) Tamaño porción (g)</label><input id="p_tam" type="number" step="1"></div>
+    <div style="display:flex;align-items:flex-end"><button id="btnBuscarProd">Buscar producto</button></div>
+  </div>
+
+  <div id="preview" style="display:none;margin-top:12px;">
+    <img id="imgProd" alt=""><br>
+    <b id="pNombre"></b><br>
+    <span id="pMarca" class="pill"></span><br>
+    <span id="pMacros"></span>
+  </div>
+
+  <button id="btnGuardarProd">Guardar producto</button>
+</div>
+
+<!-- Lista del día -->
+<div class="card">
+  <h2>Comidas registradas hoy</h2>
+  <div id="lista"></div>
+</div>
+
+<script>
+const API = "http://localhost:3001/api"; // cambia a tu IP/puerto si hace falta
+let usuario_id = null;
+
+function hoy(){ return new Date().toISOString().slice(0,10); }
+async function fetchJSON(url, opt){ const r = await fetch(url, opt); if(!r.ok) throw new Error(await r.text()); return r.json(); }
+
+async function cargarTotales(){
+  if(!usuario_id) return;
+  const d = await fetchJSON(`${API}/ingestas/totales?usuario_id=${usuario_id}&fecha=${hoy()}`);
+  document.getElementById("totales").innerHTML =
+    `Kcal: <b>${(d.kcal_total||0).toFixed(0)}</b> · `+
+    `Carbs: <b>${(d.carbs_g_total||0).toFixed(1)} g</b> · `+
+    `Prote: <b>${(d.prote_g_total||0).toFixed(1)} g</b> · `+
+    `Grasa: <b>${(d.grasa_g_total||0).toFixed(1)} g</b>`;
+}
+
+async function cargarLista(){
+  if(!usuario_id) return;
+  const l = await fetchJSON(`${API}/ingestas?usuario_id=${usuario_id}&fecha=${hoy()}`);
+  const cont = document.getElementById("lista");
+  cont.innerHTML = "";
+  l.forEach(x=>{
+    cont.innerHTML += `
+      <div style="border-bottom:1px solid #eee;padding:6px 0;">
+        <b>${x.tipo_comida.toUpperCase()}</b> — ${x.nombre}
+        · ${(x.kcal_consumidas||0).toFixed(0)} kcal
+        ${x.imagen_url ? `<br><img src="${x.imagen_url}">` : ""}
+      </div>`;
+  });
+}
+
+// Registrar usuario
+document.getElementById("btnRegistrar").onclick = async ()=>{
+  const nombre = document.getElementById("nombre").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const edad = document.getElementById("edad").value ? +document.getElementById("edad").value : null;
+  const sexo = document.getElementById("sexo").value || null;
+  const peso_kg = document.getElementById("peso_kg").value ? +document.getElementById("peso_kg").value : null;
+  const altura_cm = document.getElementById("altura_cm").value ? +document.getElementById("altura_cm").value : null;
+
+  if(!nombre || !email) return alert("Llena nombre y email");
+
+  const u = await fetchJSON(`${API}/users`, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ nombre, email, edad, sexo, peso_kg, altura_cm })
+  });
+
+  usuario_id = u.id;
+  document.getElementById("userInfo").textContent =
+    `Usuario activo: ${u.nombre} (#${u.id}) — ${u.email}`;
+  await cargarTotales();
+  await cargarLista();
+  alert("Usuario registrado");
+};
+
+// Guardar comida manual
+document.getElementById("btnGuardarComida").onclick = async ()=>{
+  if(!usuario_id) return alert("Registra un usuario primero");
+  const body = {
+    usuario_id,
+    tipo_comida: document.getElementById("tipoManual").value,
+    fuente: "manual",
+    nombre: document.getElementById("alimento").value,
+    gramos: +document.getElementById("gramos").value || 0,
+    carbs_100g: +document.getElementById("carbs").value || 0,
+    prote_100g: +document.getElementById("prote").value || 0,
+    grasa_100g: +document.getElementById("grasa").value || 0,
+    kcal_100g: document.getElementById("kcal100").value ? +document.getElementById("kcal100").value : null,
+    fibra_100g: document.getElementById("fibra").value ? +document.getElementById("fibra").value : null
+  };
+  await fetchJSON(`${API}/ingestas`, {
+    method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body)
+  });
+  await cargarTotales(); await cargarLista();
+  alert("Comida guardada");
+};
+
+// Traer producto por EAN
+document.getElementById("btnBuscarProd").onclick = async ()=>{
+  try{
+    const ean = document.getElementById("ean").value.trim();
+    if(!ean) return alert("Ingresa EAN");
+    const p = await fetchJSON(`${API}/ingestas/producto/${encodeURIComponent(ean)}`);
+    document.getElementById("preview").style.display = "block";
+    document.getElementById("imgProd").src = p.imagen || "";
+    document.getElementById("pNombre").textContent = p.nombre || "Producto";
+    document.getElementById("pMarca").textContent = p.marca ? ("Marca: " + p.marca) : "";
+    document.getElementById("pMacros").textContent = `${p.kcal_100g ?? "?"} kcal/100g`;
+  }catch(e){ alert("No se pudo traer el producto"); }
+};
+
+// Guardar producto consumido
+document.getElementById("btnGuardarProd").onclick = async ()=>{
+  if(!usuario_id) return alert("Registra un usuario primero");
+  const ean = document.getElementById("ean").value.trim();
+  if(!ean) return alert("Ingresa EAN");
+  const gramos = +document.getElementById("p_gramos").value || 0;
+  const porciones = document.getElementById("p_porciones").value ? +document.getElementById("p_porciones").value : null;
+  const tam_porcion_g = document.getElementById("p_tam").value ? +document.getElementById("p_tam").value : null;
+
+  const body = { usuario_id, tipo_comida: document.getElementById("tipoProd").value, fuente:"producto", ean, gramos, porciones, tam_porcion_g };
+  await fetchJSON(`${API}/ingestas`, {
+    method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body)
+  });
+  await cargarTotales(); await cargarLista();
+  alert("Producto guardado");
+};
+</script>
+</body>
+</html>
